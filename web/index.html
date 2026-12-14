@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuarryDB console</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>QuarryDB <span class="subtitle">console</span></h1>
+    <span id="db-path" class="db-path" title="Database file"></span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Schema and history">
+      <section>
+        <h2>Tables</h2>
+        <ul id="tables" class="tables"><li class="muted">Loading…</li></ul>
+      </section>
+      <section>
+        <h2>Examples</h2>
+        <ul id="examples" class="examples"></ul>
+      </section>
+      <section>
+        <h2>History</h2>
+        <ul id="history" class="history"><li class="muted">Nothing run yet</li></ul>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <label for="editor" class="visually-hidden">SQL</label>
+      <textarea id="editor" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off"
+        placeholder="Type SQL here, then press Ctrl+Enter">SELECT name, country FROM authors ORDER BY name LIMIT 10;</textarea>
+      <div class="toolbar">
+        <button id="run" type="button" class="primary">Run <kbd>Ctrl+Enter</kbd></button>
+        <button id="clear" type="button">Clear results</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <div id="results" class="results"></div>
+    </main>
+  </div>
+</body>
+</html>
